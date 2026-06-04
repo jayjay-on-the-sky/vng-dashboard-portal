@@ -1,0 +1,630 @@
+/* app/globals.css
+   ─────────────────────────────────────────────────────────────────────────────
+   SINGLE SOURCE OF TRUTH for all visual tokens.
+
+   RULE: Components may NOT use inline style values for colors, shadows,
+   borders, or gradients. Every visual pattern is a CSS class name.
+
+   Allowed inline styles: data-driven width/height only (e.g. progress bars).
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@import url("https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css");
+@import url("https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── SHADCN BASE VARIABLES ─────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background:             220 14% 96%;
+    --foreground:             220 15% 10%;
+    --card:                   0 0% 100%;
+    --card-foreground:        220 15% 10%;
+    --popover:                0 0% 100%;
+    --popover-foreground:     220 15% 10%;
+    --primary:                16 87% 54%;
+    --primary-foreground:     0 0% 100%;
+    --secondary:              220 14% 93%;
+    --secondary-foreground:   220 15% 10%;
+    --muted:                  220 14% 93%;
+    --muted-foreground:       220 10% 48%;
+    --accent:                 220 14% 90%;
+    --accent-foreground:      220 15% 10%;
+    --destructive:            0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border:                 220 13% 88%;
+    --input:                  220 13% 88%;
+    --ring:                   16 87% 54%;
+    --radius:                 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-geist-sans), 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { @apply max-w-full block; }
+  h1  { @apply text-4xl font-extrabold tracking-tight lg:text-5xl; }
+  h2  { @apply text-2xl font-bold tracking-tight; }
+  h3  { @apply text-xl font-semibold tracking-tight; }
+}
+
+/* ─── DESIGN TOKENS ──────────────────────────────────────────────────────── */
+:root {
+  /* ── Palette ── */
+  --t-orange:       #F05A22;
+  --t-orange-light: #FF8C42;
+  --t-navy:         #1A1F3A;
+  --t-navy-mid:     #232850;
+  --t-ink:          #141821;
+  --t-ink-muted:    #6B7585;
+  --t-ink-faint:    #9CA3B0;
+
+  /* ── Surfaces ── */
+  --t-surface:      #FFFFFF;
+  --t-canvas:       #F0F2F7;
+  --t-warm-tint:    #FFF8F5;
+  --t-warm-tint-2:  #FFF3EE;
+
+  /* ── Borders ── */
+  --t-border:       rgba(20, 24, 33, 0.10);
+  --t-border-soft:  rgba(20, 24, 33, 0.07);
+  --t-border-orange: rgba(240, 90, 34, 0.20);
+
+  /* ── Gradients (defined once, used via classes) ── */
+  --g-orange:       linear-gradient(135deg, #F05A22 0%, #FF8C42 100%);
+  --g-navy:         linear-gradient(135deg, #1A1F3A 0%, #232850 100%);
+  --g-canvas:       linear-gradient(160deg, #F0F2F7 0%, #E8EBF2 60%, #EEF0F5 100%);
+  --g-warm:         linear-gradient(135deg, #FFF8F5 0%, #FFF3EE 100%);
+  --g-glass:        rgba(255, 255, 255, 0.80);
+
+  /* ── Elevations (3 levels) ── */
+  --e-1:            0 2px 10px rgba(20, 24, 33, 0.06), 0 1px 2px rgba(20, 24, 33, 0.04);
+  --e-2:            0 4px 20px rgba(20, 24, 33, 0.08), 0 1px 4px rgba(20, 24, 33, 0.05);
+  --e-3:            0 8px 40px rgba(20, 24, 33, 0.12), 0 2px 8px rgba(20, 24, 33, 0.06);
+  --e-orange:       0 4px 16px rgba(240, 90, 34, 0.25);
+  --e-navy:         0 4px 16px rgba(26,  31, 58, 0.25);
+
+  /* ── Radius ── */
+  --r-sm:    8px;
+  --r-md:    12px;
+  --r-lg:    16px;
+  --r-pill:  999px;
+
+  /* ── Motion ── */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+
+  /* ── Legacy admin vars (aliased to new tokens) ── */
+  --admin-bg:             var(--t-canvas);
+  --admin-panel:          var(--t-surface);
+  --admin-card:           var(--t-surface);
+  --admin-border:         var(--t-border);
+  --admin-border-muted:   var(--t-border-soft);
+  --admin-text-primary:   var(--t-ink);
+  --admin-text-secondary: var(--t-ink-muted);
+  --admin-text-muted:     var(--t-ink-faint);
+  --admin-accent:         var(--t-orange);
+  --admin-btn-text:       #FFFFFF;
+  --admin-radius:         var(--r-md);
+  --admin-blur:           20px;
+  --admin-shadow:         var(--e-2);
+  --admin-gradient:       var(--g-orange);
+  /* nb-border-color kept for any residual usage */
+  --nb-border-color:      rgba(20, 24, 33, 0.10);
+  --nb-orange:            var(--t-orange);
+  --nb-orange-pale:       var(--t-warm-tint-2);
+  --nb-navy:              var(--t-navy);
+  --nb-ink:               var(--t-ink);
+  --nb-ink-muted:         var(--t-ink-muted);
+  --nb-ink-faint:         var(--t-ink-faint);
+  --nb-surface:           var(--t-surface);
+  --nb-canvas:            var(--t-canvas);
+  --nb-shadow:            var(--e-2);
+  --nb-shadow-sm:         var(--e-1);
+  --nb-shadow-lg:         var(--e-3);
+  --nb-radius:            var(--r-md);
+  --nb-radius-sm:         var(--r-sm);
+  --nb-radius-lg:         var(--r-lg);
+}
+
+/* ─── FILL CLASSES (gradients & surfaces) ────────────────────────────────
+   Use these instead of inline background styles.                           */
+@layer utilities {
+  .fill-orange  { background: var(--g-orange); }
+  .fill-navy    { background: var(--g-navy); }
+  .fill-canvas  { background: var(--g-canvas); }
+  .fill-warm    { background: var(--g-warm); }
+  .fill-glass   {
+    background: var(--g-glass);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+
+/* ─── ELEVATION CLASSES ───────────────────────────────────────────────────
+   Use these instead of inline boxShadow styles.                            */
+@layer utilities {
+  .elev-1      { box-shadow: var(--e-1); }
+  .elev-2      { box-shadow: var(--e-2); }
+  .elev-3      { box-shadow: var(--e-3); }
+  .elev-orange { box-shadow: var(--e-orange); }
+  .elev-navy   { box-shadow: var(--e-navy); }
+
+  .nb-section {
+    width: 100%;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .nb-container {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* ─── RADIUS CLASSES ──────────────────────────────────────────────────────
+   Use these instead of inline borderRadius styles.                         */
+@layer utilities {
+  .r-sm   { border-radius: var(--r-sm);   }
+  .r-md   { border-radius: var(--r-md);   }
+  .r-lg   { border-radius: var(--r-lg);   }
+  .r-pill { border-radius: var(--r-pill); }
+}
+
+/* ─── CARD SYSTEM ─────────────────────────────────────────────────────────
+   One card style. Zero variation unless semantically justified.            */
+@layer utilities {
+  /* Standard card */
+  .nb-card {
+    background: var(--t-surface);
+    border: 1px solid var(--t-border);
+    border-radius: var(--r-md);
+    box-shadow: var(--e-2);
+  }
+
+  /* Compact card */
+  .nb-card-sm {
+    background: var(--t-surface);
+    border: 1px solid var(--t-border-soft);
+    border-radius: var(--r-sm);
+    box-shadow: var(--e-1);
+  }
+
+  /* Orange accent — left border highlight */
+  .nb-card-accent {
+    background: var(--t-surface);
+    border: 1px solid var(--t-border-orange);
+    border-left: 3px solid var(--t-orange);
+    border-radius: var(--r-md);
+    box-shadow: var(--e-orange);
+  }
+
+  /* Orange gradient fill card (hero KPI) */
+  .nb-card-orange {
+    background: var(--g-orange);
+    border: none;
+    border-radius: var(--r-md);
+    box-shadow: var(--e-orange);
+    color: #FFFFFF;
+  }
+
+  /* Navy gradient fill card (dark header panels) */
+  .nb-card-navy {
+    background: var(--g-navy);
+    border: none;
+    border-radius: var(--r-md);
+    box-shadow: var(--e-navy);
+    color: #FFFFFF;
+  }
+
+  /* Warm tint card (impact / callout boxes) */
+  .nb-card-warm {
+    background: var(--g-warm);
+    border: 1px solid var(--t-border-orange);
+    border-radius: var(--r-sm);
+  }
+
+  /* Interactive hover lift — add alongside nb-card */
+  .nb-card-hover {
+    transition: transform var(--dur-base) var(--ease-out),
+                box-shadow var(--dur-base) var(--ease-out);
+    cursor: pointer;
+  }
+  .nb-card-hover:hover  { transform: translateY(-3px); box-shadow: var(--e-3); }
+  .nb-card-hover:active { transform: translateY(0);    box-shadow: var(--e-1); }
+}
+
+/* ─── BUTTON SYSTEM ───────────────────────────────────────────────────────
+   Three variants. All share the same base geometry.                        */
+@layer utilities {
+  .nb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--t-border);
+    background: var(--t-surface);
+    color: var(--t-ink);
+    cursor: pointer;
+    box-shadow: var(--e-1);
+    transition: all var(--dur-fast) var(--ease-out);
+  }
+  .nb-btn:hover  { background: #F8F9FB; border-color: rgba(20,24,33,0.18); box-shadow: var(--e-2); transform: translateY(-1px); }
+  .nb-btn:active { transform: translateY(0); box-shadow: var(--e-1); }
+
+  .nb-btn-orange {
+    background: var(--g-orange);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--r-sm);
+    box-shadow: var(--e-orange);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    transition: filter var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .nb-btn-orange:hover  { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(240,90,34,0.32); }
+  .nb-btn-orange:active { transform: translateY(0); filter: brightness(1); }
+
+  .nb-btn-black {
+    background: var(--g-navy);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--r-sm);
+    box-shadow: var(--e-navy);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    cursor: pointer;
+    transition: filter var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .nb-btn-black:hover  { filter: brightness(1.12); transform: translateY(-1px); }
+  .nb-btn-black:active { transform: translateY(0); }
+}
+
+/* ─── BADGE SYSTEM ────────────────────────────────────────────────────────
+   Pill shape, consistent height across all dashboards.                     */
+@layer utilities {
+  .nb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.2rem 0.625rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    border: 1px solid var(--t-border);
+    border-radius: var(--r-pill);
+    background: var(--t-surface);
+    color: var(--t-ink-muted);
+  }
+
+  .nb-badge-orange {
+    background: var(--g-orange);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 2px 8px rgba(240, 90, 34, 0.25);
+    border-radius: var(--r-pill);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.625rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .nb-badge-black {
+    background: var(--g-navy);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 2px 8px rgba(26, 31, 58, 0.22);
+    border-radius: var(--r-pill);
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.625rem;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+}
+
+/* ─── TYPOGRAPHY ──────────────────────────────────────────────────────────*/
+@layer utilities {
+  /* Section eyebrow label */
+  .nb-label {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.10em;
+    color: var(--t-ink-muted);
+  }
+  .nb-label-orange { color: var(--t-orange); }
+
+  /* Large metric value */
+  .nb-metric {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--t-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .nb-metric-orange {
+    background: var(--g-orange);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ─── TABLE SYSTEM ────────────────────────────────────────────────────────*/
+@layer utilities {
+  .nb-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--t-border);
+    border-radius: var(--r-md);
+    box-shadow: var(--e-2);
+    background: var(--t-surface);
+  }
+  .nb-table-th {
+    background: var(--g-navy);
+    color: #FFFFFF;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    padding: 0.75rem 1rem;
+    border-bottom: none;
+  }
+  .nb-table-td {
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    border-bottom: 1px solid var(--t-border-soft);
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .nb-table tr:hover .nb-table-td { background-color: var(--t-warm-tint); }
+
+  /* Legacy aliases */
+  .editorial-table-container {
+    overflow-x: auto;
+    border: 1px solid var(--t-border);
+    border-radius: var(--r-md);
+    box-shadow: var(--e-2);
+    background: var(--t-surface);
+  }
+  .editorial-table           { width: 100%; border-collapse: collapse; font-size: 0.8125rem; font-weight: 500; }
+  .editorial-table-th        { background: var(--g-navy); color: #FFFFFF; border-bottom: none; padding: 0.75rem 1rem; font-weight: 700; font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.07em; }
+  .editorial-table-td        { background: var(--t-surface); color: var(--t-ink); border-bottom: 1px solid var(--t-border-soft); padding: 0.75rem 1rem; transition: background-color var(--dur-fast) var(--ease-out); }
+  .editorial-table tr:hover .editorial-table-td { background-color: var(--t-warm-tint); }
+}
+
+/* ─── PROGRESS BAR ────────────────────────────────────────────────────────*/
+@layer utilities {
+  .nb-progress-track {
+    height: 6px;
+    background: rgba(20, 24, 33, 0.08);
+    border-radius: var(--r-pill);
+    overflow: hidden;
+  }
+  .nb-progress-fill {
+    height: 100%;
+    background: var(--g-orange);
+    border-radius: var(--r-pill);
+    transition: width 600ms var(--ease-out);
+  }
+
+  /* Aliases */
+  .editorial-progress-container  { height: 6px; background: rgba(20,24,33,0.08); border-radius: var(--r-pill); overflow: hidden; }
+  .editorial-progress-fill       { height: 100%; background: var(--g-orange); border-radius: var(--r-pill); transition: width 500ms var(--ease-out); }
+  .editorial-progress-fill-dark  { background: var(--g-navy); }
+}
+
+/* ─── BADGE ALIASES ───────────────────────────────────────────────────────*/
+@layer utilities {
+  .editorial-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.625rem;
+    border: 1px solid var(--t-border);
+    border-radius: var(--r-pill);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+    background: rgba(255,255,255,0.8);
+    color: var(--t-ink-muted);
+  }
+  .editorial-badge-accent {
+    background: var(--g-orange);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 2px 8px rgba(240,90,34,0.22);
+    border-radius: var(--r-pill);
+  }
+  .editorial-badge-dark {
+    background: var(--g-navy);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--r-pill);
+  }
+}
+
+/* ─── SWITCHER / TAB ──────────────────────────────────────────────────────*/
+@layer utilities {
+  .editorial-switcher-container {
+    display: flex;
+    background: rgba(20, 24, 33, 0.06);
+    border-radius: var(--r-sm);
+    overflow: hidden;
+    padding: 3px;
+    gap: 2px;
+  }
+  .editorial-switcher-btn {
+    flex: 1;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all var(--dur-fast) var(--ease-out);
+    color: var(--t-ink-muted);
+    background: transparent;
+  }
+  .editorial-switcher-btn-active {
+    background: var(--g-orange);
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(240, 90, 34, 0.25);
+  }
+}
+
+/* ─── EB / DEPT-SPECIFIC COMPONENT CLASSES ───────────────────────────────
+   Dept components use these instead of custom inline styles.               */
+
+/* EB cards */
+.eb-card {
+  background: var(--t-surface);
+  border: 1px solid var(--t-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--e-2);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.eb-card:hover { transform: translateY(-3px); box-shadow: var(--e-3); }
+
+.eb-sumi {
+  background: var(--t-surface);
+  border: 1px solid var(--t-border-soft);
+  border-radius: var(--r-sm);
+  box-shadow: var(--e-1);
+  padding: 20px 16px;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.eb-sumi:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(240,90,34,0.14); }
+
+.eb-sumv {
+  font-size: 2rem; font-weight: 800;
+  color: var(--t-orange);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.eb-suml {
+  font-size: 0.6875rem; text-transform: uppercase;
+  font-weight: 700; color: var(--t-ink-faint);
+  letter-spacing: 0.08em; margin-top: 6px;
+}
+
+.eb-table { width: 100%; border-collapse: collapse; }
+.eb-table th { background: var(--g-navy); color: #FFFFFF; font-weight: 700; text-transform: uppercase; font-size: 0.6875rem; letter-spacing: 0.07em; padding: 12px 16px; }
+.eb-table td { padding: 12px 16px; font-size: 0.8125rem; color: #3D4558; background: var(--t-surface); border-bottom: 1px solid var(--t-border-soft); transition: background-color var(--dur-fast) var(--ease-out); }
+.eb-table tr:last-child td { border-bottom: none; }
+.eb-table tr:hover td { background-color: var(--t-warm-tint); }
+
+.eb-glass-nav  { background: var(--g-orange); border-bottom: 1px solid rgba(240,90,34,0.15); }
+
+.eb-custom-scrollbar::-webkit-scrollbar         { width: 6px; height: 6px; }
+.eb-custom-scrollbar::-webkit-scrollbar-track   { background: rgba(20,24,33,0.04); border-radius: var(--r-pill); }
+.eb-custom-scrollbar::-webkit-scrollbar-thumb   { background: rgba(20,24,33,0.14); border-radius: var(--r-pill); }
+.eb-custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--t-orange); }
+
+/* ─── LAYOUT SHELL ────────────────────────────────────────────────────────*/
+.nb-sidebar {
+  background: var(--g-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-right: 1px solid var(--t-border-soft);
+}
+.nb-header {
+  background: var(--g-glass);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--t-border-soft);
+}
+
+/* ─── LEGACY UTILITY ALIASES ─────────────────────────────────────────────*/
+.brutal-box {
+  border: 1px solid var(--t-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--e-2);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.brutal-box:hover { transform: translateY(-2px); box-shadow: var(--e-3); }
+.brutal-box-accent { border: 1px solid var(--t-border-orange); border-radius: var(--r-md); box-shadow: var(--e-orange); }
+
+.data-card { background: var(--t-surface); border: 1px solid var(--t-border); border-radius: var(--r-md); box-shadow: var(--e-2); padding: 1.25rem; }
+
+.admin-glass {
+  background: rgba(255,255,255,0.80);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--t-border-soft);
+  border-radius: var(--r-md);
+  box-shadow: var(--e-2);
+}
+
+.admin-btn       { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; cursor: pointer; border-radius: var(--r-sm); transition: all var(--dur-fast) var(--ease-out); }
+.admin-btn-primary { background: var(--g-orange); color: #FFFFFF; border: none; box-shadow: var(--e-orange); }
+.admin-btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+/* ─── GRID BACKGROUNDS (decorative) ──────────────────────────────────────*/
+.grid-bg-dot  { background-image: radial-gradient(circle, rgba(20,24,33,0.06) 1px, transparent 1px); background-size: 28px 28px; }
+.grid-bg-line { background-image: linear-gradient(rgba(20,24,33,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(20,24,33,0.03) 1px, transparent 1px); background-size: 32px 32px; }
+
+/* ─── ANIMATIONS ──────────────────────────────────────────────────────────*/
+.animate-scroll-left  { animation: scroll-left 40s linear infinite; width: max-content; }
+.animate-scroll-right { animation: scroll-right 44s linear infinite; width: max-content; }
+
+@keyframes scroll-left  { from { transform: translateX(0);    } to { transform: translateX(-50%); } }
+@keyframes scroll-right { from { transform: translateX(-50%); } to { transform: translateX(0);    } }
+
+.reveal-up { opacity: 0; transform: translateY(16px); animation: reveal-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes reveal-up { to { opacity: 1; transform: translateY(0); } }
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #ECEEF2 25%, #F4F5F8 50%, #ECEEF2 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: var(--r-sm);
+}
+
+.flicker { animation: flicker 2s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+/* ─── MISC ────────────────────────────────────────────────────────────────*/
+.sys-text     { font-family: var(--font-geist-mono), monospace; font-size: 0.6875rem; color: var(--t-ink-muted); }
+.ref-tag      { display: inline-block; font-family: var(--font-geist-mono), monospace; font-size: 0.625rem; background: var(--g-navy); color: #FFFFFF; padding: 0.15rem 0.5rem; font-weight: 700; border-radius: 4px; letter-spacing: 0.04em; }
+.tracking-architect { letter-spacing: 0.35em; }
+.text-tight   { letter-spacing: -0.05em; line-height: 0.85; }
